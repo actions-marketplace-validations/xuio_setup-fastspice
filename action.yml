@@ -1,0 +1,34 @@
+name: Setup FastSpice circuit simulator
+description: Install the FastSpice CLI and optionally run a batch of LTspice netlists on Linux, macOS or Windows.
+author: xuio
+branding:
+  icon: activity
+  color: blue
+inputs:
+  path:
+    description: Optional .net or .cir file or directory of netlists
+    required: false
+    default: ''
+  jobs:
+    description: Parallel job limit (auto, max or a positive integer)
+    required: false
+    default: auto
+outputs:
+  version:
+    description: Installed FastSpice release
+    value: ${{ steps.setup.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - name: Install FastSpice and simulate requested decks
+      id: setup
+      shell: bash
+      env:
+        FS_PATH: ${{ inputs.path }}
+        FS_JOBS: ${{ inputs.jobs }}
+      run: |
+        if [[ "$RUNNER_OS" == Windows ]]; then
+          python -I "$GITHUB_ACTION_PATH/setup.py"
+        else
+          python3 -I "$GITHUB_ACTION_PATH/setup.py"
+        fi

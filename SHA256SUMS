@@ -1,0 +1,8 @@
+f3f720749f0bcc8ddac1e33e0ec00d8eceecdc05595bb4875aa77136b2859606  cli/fastspice-1.0.4-aarch64-apple-darwin.tar.gz
+2aefafc6dcaded48b2e1a5e54f8eae9b771970b7081149534370a6a8f3250790  cli/fastspice-1.0.4-aarch64-pc-windows-msvc.zip
+9d5cf08ee1c3938956ff323d2b402518da544addf4ae16f698623041fdaf4225  cli/fastspice-1.0.4-aarch64-unknown-linux-musl.tar.gz
+1f58d9b113c374dd7459f7fbb9a8131bb07a0d7d8d10fe70a0fc9454cca9637a  wheels/fastspice-1.0.4-cp39-abi3-macosx_11_0_arm64.whl
+ebd3d6cb426522c61cad2e7c790cefec9657a97d085bcf7cae70f707a46ee5d4  wheels/fastspice-1.0.4-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+c2c3719a1deb5f68e9c40628c7bfdb74a2b3f269b1fafa30679f7635480f3fe0  wheels/fastspice-1.0.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+99d91fc557a64f645fe0c5997377a242c8c5b6d2943eac95a863f4175565066b  cli/fastspice-1.0.4-x86_64-pc-windows-msvc.zip
+696b9a3db2e4f3ff50a0e5351978e4712fdd80f8d6596b6705c4436faad561fa  cli/fastspice-1.0.4-x86_64-unknown-linux-musl.tar.gz
