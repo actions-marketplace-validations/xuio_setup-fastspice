@@ -11,7 +11,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 TARGETS = {
     ("Linux", "arm64"): "aarch64-unknown-linux-musl",
     ("Linux", "x64"): "x86_64-unknown-linux-musl",
