@@ -42,3 +42,18 @@ Requires Bash and Python 3.9+ with HTTPS access to GitHub Releases. For a fixed
 version, pin the action to the full commit hash of a tested release.
 
 [Simulator](https://github.com/xuio/fastspice) · [Playground](https://xuio.github.io/fastspice/) · [Guide](https://github.com/xuio/fastspice/blob/main/docs/USER-GUIDE.md)
+
+## Docker
+
+Build a non-root Linux CLI image from the same pinned binaries.
+Run from this repository's root with Python 3 and Docker BuildKit.
+
+```sh
+python3 image.py
+docker build -t fastspice .
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" fastspice -b nominal.net
+```
+
+Mount only the directory with the circuit and its model files. The simulator writes
+outputs there. The image contains the CLI and license notices, with no shell or
+bundled model library. Supported targets are Linux arm64 and amd64 (x86-64-v3).

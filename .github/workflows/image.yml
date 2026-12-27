@@ -1,0 +1,31 @@
+name: CLI container
+on: workflow_dispatch
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch and verify both targets
+        run: python3 image.py
+      - name: Test a mounted circuit
+        run: |
+          docker build --tag fs-test .
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" fs-test -b nominal.net
+          tr -d '\000' < nominal.log | grep -Ei 'vout.*0\.6321'
+      - name: Publish multi-platform manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'from setup import VERSION;print(VERSION)')
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            --label org.opencontainers.image.source=https://github.com/xuio/setup-fastspice \
+            --label org.opencontainers.image.licenses=MIT-0 \
+            --label org.opencontainers.image.version="$version" \
+            --tag "ghcr.io/xuio/fastspice:$version" --push .
+          docker buildx imagetools inspect "ghcr.io/xuio/fastspice:$version"
