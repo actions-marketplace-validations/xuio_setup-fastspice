@@ -61,8 +61,14 @@ def main():
     decks = []
     if os.getenv("FS_PATH"):
         source = Path(os.environ["FS_PATH"]).absolute()
-        files = source.iterdir() if source.is_dir() else [source]
-        decks = sorted(f for f in files if f.is_file() and f.suffix.lower() in (".net", ".cir"))
+        # A directory can contain both a sheet and its exported netlist.
+        # Only run .asc files when selected explicitly.
+        if source.is_dir():
+            decks = sorted(f for f in source.iterdir() if f.is_file() and f.suffix.lower() in (".net", ".cir"))
+        elif source.is_file() and source.suffix.lower() in (".net", ".cir", ".asc"):
+            decks = [source]
+        else:
+            raise SystemExit("Expected a .net, .cir or .asc file or a directory of netlists")
         if not decks:
             raise SystemExit("No .net or .cir decks found")
         if len({f.stem.casefold() for f in decks}) != len(decks):
