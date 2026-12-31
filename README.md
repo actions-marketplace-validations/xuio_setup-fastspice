@@ -37,7 +37,8 @@ against the expected 0.6321 V step response.
 
 ## Supported runners
 
-FastSpice 1.0.5 on Linux and Windows x86-64-v3 or arm64, and Apple silicon macOS.
+FastSpice 1.2.0 on Linux and Windows x86-64-v3 or arm64, and Apple silicon macOS.
+The x64 installations include the companion `fastspice-ami` executable for IBIS-AMI.
 Requires Bash and Python 3.9+ with HTTPS access to GitHub Releases. For a fixed
 version, pin the action to the full commit hash of a tested release.
 

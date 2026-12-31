@@ -11,7 +11,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.0.5"
+VERSION = "1.2.0"
 TARGETS = {
     ("Linux", "arm64"): "aarch64-unknown-linux-musl",
     ("Linux", "x64"): "x86_64-unknown-linux-musl",
@@ -35,15 +35,18 @@ def install(target, folder):
         temp.write_bytes(response.read())
     if hashlib.sha256(temp.read_bytes()).hexdigest() != expected:
         raise SystemExit("FastSpice release checksum mismatch")
+    programs = [binary]
+    if target.startswith("x86_64-"):
+        programs.append("fastspice-ami.exe" if windows else "fastspice-ami")
     with (zipfile.ZipFile(temp) if windows else tarfile.open(temp)) as package:
-        for filename in [binary, "LICENSE", "THIRD_PARTY.md"]:
+        for filename in [*programs, "LICENSE", "THIRD_PARTY.md"]:
             path = name + "/" + filename
             data = package.read(path) if windows else package.extractfile(path).read()
             (folder / filename).write_bytes(data)
     temp.unlink()
-    exe = folder / binary
-    exe.chmod(0o755)
-    return exe
+    for program in programs:
+        (folder / program).chmod(0o755)
+    return folder / binary
 
 
 def main():
