@@ -6,7 +6,7 @@ branding:
   color: blue
 inputs:
   path:
-    description: Optional .net or .cir file or directory of netlists
+    description: Optional .net, .cir or .asc file or directory of .net and .cir netlists
     required: false
     default: ''
   jobs:

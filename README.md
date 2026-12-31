@@ -26,7 +26,10 @@ jobs:
           jobs: 2
 ```
 
-Omit `path` to install only. Pass one file or a directory (non-recursive).
+Omit `path` to install only. To simulate an LTspice schematic directly, set
+`path: circuits/board.asc` and include its required symbols and models.
+A directory input selects only `.net` and `.cir` files in that directory, so
+a schematic and its exported netlist do not overwrite each other's output.
 `jobs` accepts a positive integer, `auto` (default) or `max`. The action exposes
 `version` and adds `fastspice` to PATH. It writes logs and waveforms next to
 the decks. Use a clean checkout, as earlier outputs can be replaced.
@@ -37,7 +40,8 @@ against the expected 0.6321 V step response.
 
 ## Supported runners
 
-FastSpice 1.0.5 on Linux and Windows x86-64-v3 or arm64, and Apple silicon macOS.
+FastSpice 1.2.0 on Linux and Windows x86-64-v3 or arm64, and Apple silicon macOS.
+The x64 installations include the companion `fastspice-ami` executable for IBIS-AMI.
 Requires Bash and Python 3.9+ with HTTPS access to GitHub Releases. For a fixed
 version, pin the action to the full commit hash of a tested release.
 
